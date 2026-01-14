@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuhin Chowdhury - CV</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 80px 20px;
+            min-height: 100vh;
+        }
+
+        .cv-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 60px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 80px;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 40px;
+        }
+
+        .name-container h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .name-container p {
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .profile-pic {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 6px solid var(--bg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        section {
+            margin-bottom: 50px;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 40px;
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        section:nth-of-type(1) {
+            animation-delay: 0.2s;
+        }
+
+        section:nth-of-type(2) {
+            animation-delay: 0.3s;
+        }
+
+        section:nth-of-type(3) {
+            animation-delay: 0.4s;
+        }
+
+        section:nth-of-type(4) {
+            animation-delay: 0.5s;
+        }
+
+        .section-title-container {
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: sticky;
+            top: 40px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 3px;
+            background: var(--accent);
+            margin-top: 8px;
+            border-radius: 2px;
+        }
+
+        .content-text {
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .contact-item {
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+
+        .contact-label {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+            word-break: break-all;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skills-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skills-list strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .education-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .edu-item {
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid var(--border);
+        }
+
+        .edu-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--card-bg);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+        }
+
+        .edu-title {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .edu-subtitle {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .edu-details {
+            list-style: none;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 40px 15px;
+            }
+
+            .cv-container {
+                padding: 30px;
+            }
+
+            header {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 30px;
+                margin-bottom: 40px;
+            }
+
+            .name-container h1 {
+                font-size: 2.5rem;
+            }
+
+            section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .section-title::after {
+                margin: 8px auto 0;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .cv-container {
+                box-shadow: none;
+                padding: 0;
+            }
+
+            .contact-item:hover {
+                transform: none;
+                background: var(--bg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cv-container">
+        <header>
+            <div class="name-container">
+                <h1>Tuhin Chowdhury</h1>
+                <p>Computer Science Student</p>
+            </div>
+            <div class="profile-pic">
+                <img src="profile.jpg" alt="Tuhin Chowdhury">
+            </div>
+        </header>
+
+        <section>
+            <div class="section-title-container">
+                <h2 class="section-title">Profile</h2>
+            </div>
+            <div class="section-content">
+                <div class="content-text">
+                    A dedicated student with a strong academic background.
+                    Passionate about learning new technologies and developing skills in computer science.
+                    Committed to achieving excellence in academic and professional pursuits.
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title-container">
+                <h2 class="section-title">Contact</h2>
+            </div>
+            <div class="section-content">
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-label">Phone</div>
+                        <div class="contact-value">01623252092</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">Chowdhurytuhin363@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">LinkedIn</div>
+                        <div class="contact-value">linkedin.com/in/tuhin-chowdhury</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title-container">
+                <h2 class="section-title">Skills</h2>
+            </div>
+            <div class="section-content">
+                <ul class="skills-list">
+                    <li>
+                        <strong>Languages</strong>
+                        <span>Proficient in English (written and spoken), native-level Bangla</span>
+                    </li>
+                    <li>
+                        <strong>Technical Skills</strong>
+                        <span>C programming, HTML, computer fundamentals</span>
+                    </li>
+                    <li>
+                        <strong>Soft Skills</strong>
+                        <span>Communication skill, problem-solving, time management, teamwork, responsibility</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title-container">
+                <h2 class="section-title">Education</h2>
+            </div>
+            <div class="section-content">
+                <div class="education-grid">
+                    <div class="edu-item">
+                        <div class="edu-title">South Asian College, Chittagong</div>
+                        <div class="edu-subtitle">H.S.C | 2021</div>
+                        <ul class="edu-details">
+                            <li>GPA: 4.75</li>
+                        </ul>
+                    </div>
+                    <div class="edu-item">
+                        <div class="edu-title">Mern sun school & College</div>
+                        <div class="edu-subtitle">S.S.C | 2019</div>
+                        <ul class="edu-details">
+                            <li>GPA: 4.50</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+
+</html>
